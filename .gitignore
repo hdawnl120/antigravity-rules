@@ -1,0 +1,13 @@
+# Sync runtime files
+.sync/*.log
+.sync/*.lock
+.sync/*.pid
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*.swo
+*~
