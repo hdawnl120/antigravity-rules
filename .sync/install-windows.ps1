@@ -1,11 +1,11 @@
 $ErrorActionPreference = "Stop"
 
 $TaskName = "AntigravityRulesRealTimeSync"
-$WatchScript = Join-Path $PSScriptRoot "watch-windows.ps1"
+$HiddenLauncher = Join-Path $PSScriptRoot "start-hidden.vbs"
 
 $action = New-ScheduledTaskAction `
-    -Execute "powershell.exe" `
-    -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$WatchScript`""
+    -Execute "wscript.exe" `
+    -Argument "//B //Nologo `"$HiddenLauncher`""
 
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 
